@@ -21,7 +21,6 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 
 export default function Effects() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -80,20 +79,11 @@ export default function Effects() {
 
     let mx = -9999;
     let my = -9999;
-    let cx = -9999;
-    let cy = -9999;
-    let seen = false;
     const trail: { x: number; y: number; a: number }[] = [];
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       mx = e.clientX;
       my = e.clientY;
-      if (!seen) {
-        // Start the dot under the pointer instead of flying in from off-screen.
-        seen = true;
-        cx = mx;
-        cy = my;
-      }
       if (desktopFx) {
         trail.push({ x: mx, y: my, a: 1 });
         if (trail.length > 70) trail.shift();
@@ -113,13 +103,6 @@ export default function Effects() {
       vel += (y - sy - vel) * 0.12;
       sy = y;
       const vh = innerHeight;
-
-      // Cursor dot
-      if (desktopFx && cursorRef.current) {
-        cx += (mx - cx) * 0.25;
-        cy += (my - cy) * 0.25;
-        cursorRef.current.style.transform = `translate(${cx}px,${cy}px)`;
-      }
 
       const heroVisible = y < vh * 1.2;
       if (heroVisible) {
@@ -216,7 +199,6 @@ export default function Effects() {
   return (
     <>
       <canvas ref={canvasRef} className="fx-trail" aria-hidden="true" />
-      <div ref={cursorRef} className="fx-cursor" aria-hidden="true" />
     </>
   );
 }
