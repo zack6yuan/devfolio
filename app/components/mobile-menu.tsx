@@ -11,19 +11,12 @@ const links = [
 ] as const;
 
 // Full-screen menu for small screens (< 768px). The toggle stays fixed in the
-// top-right corner and picks up a solid ink backing once the page scrolls.
+// top-right corner; once the glass nav shows, it sits inside that bar and
+// takes its colour from html[data-nav-theme] (see globals.css).
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const [floating, setFloating] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setFloating(scrollY > 60);
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -84,7 +77,6 @@ export default function MobileMenu() {
         className="menu-toggle"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        data-floating={(floating && !open) || undefined}
         onClick={() => setOpen((o) => !o)}
       >
         <span>{open ? "Close" : "Menu"}</span>
@@ -124,7 +116,7 @@ export default function MobileMenu() {
 
         <div className="menu-foot">
           <a href={mailto} className="btn-light">
-            Get in touch
+            Let&rsquo;s talk
           </a>
           <div className="menu-social">
             <a href={siteConfig.github} target="_blank" rel="noopener">
@@ -134,7 +126,6 @@ export default function MobileMenu() {
               LinkedIn ↗
             </a>
           </div>
-          <span className="menu-email">{siteConfig.email}</span>
         </div>
       </div>
     </>

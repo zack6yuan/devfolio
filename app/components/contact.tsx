@@ -3,7 +3,7 @@ import ContactForm from "./contact-form";
 
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact" data-theme="dark">
       <div className="contact-grid">
         <ContactForm />
         <div className="contact-copy">
