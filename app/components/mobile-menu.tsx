@@ -126,7 +126,6 @@ export default function MobileMenu() {
               LinkedIn ↗
             </a>
           </div>
-          <span className="menu-email">{siteConfig.email}</span>
         </div>
       </div>
     </>

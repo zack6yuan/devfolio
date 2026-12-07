@@ -112,7 +112,6 @@ export default function Hero() {
       >
         <span className="hero-cta-text">
           <strong>Let&rsquo;s talk</strong>
-          <span>{siteConfig.email}</span>
         </span>
         <span className="hero-cta-circle" aria-hidden="true">
           ↗
