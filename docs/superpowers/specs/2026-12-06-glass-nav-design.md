@@ -10,7 +10,7 @@
 - Fixed bar floating near the top, inset to the page gutter, **square corners** (matches the site's 0-radius rule).
 - Frosted glass: translucent background + backdrop blur, 1px hairline border.
 - Adapts to what's under it: dark glass + white text over ink sections (hero, contact, footer); light glass + ink text over paper sections.
-- Contents (desktop): signature, About · Work · Toolkit · Contact, "Get in touch" button.
+- Contents (desktop): signature, About · Work · Toolkit · Contact, "Let’s talk" button (renamed from "Get in touch" at Zack’s request).
 - Slides down + fades in once the hero header leaves the viewport; slides away when scrolling back to the top.
 - Mobile (< 768px): the bar holds the signature + Menu toggle, replacing today's solid black Menu box. The full-screen menu itself is unchanged.
 

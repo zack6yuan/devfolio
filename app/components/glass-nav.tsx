@@ -90,7 +90,7 @@ export default function GlassNav() {
         ))}
       </nav>
       <a href={mailto} className="btn-light glass-cta">
-        Get in touch
+        Let&rsquo;s talk
       </a>
     </header>
   );

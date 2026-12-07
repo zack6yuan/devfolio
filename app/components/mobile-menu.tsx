@@ -116,7 +116,7 @@ export default function MobileMenu() {
 
         <div className="menu-foot">
           <a href={mailto} className="btn-light">
-            Get in touch
+            Let&rsquo;s talk
           </a>
           <div className="menu-social">
             <a href={siteConfig.github} target="_blank" rel="noopener">

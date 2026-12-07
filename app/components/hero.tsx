@@ -73,7 +73,7 @@ export default function Hero() {
           <a href="#contact">Contact</a>
         </nav>
         <a href={mailto} className="btn-light desk-only">
-          Get in touch
+          Let&rsquo;s talk
         </a>
       </header>
       <MobileMenu />
