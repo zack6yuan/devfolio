@@ -31,7 +31,7 @@ Hero → About → Work → Toolkit → Contact → Footer (all in `app/componen
   data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-reveal-sec`/`data-w`).
   The hero intro is CSS transitions gated by `html.intro` (added by an inline script in
   `layout.tsx`, removed by Effects). Everything is skipped under `prefers-reduced-motion`;
-  the dashed trail and magnetic letters only run on `(pointer: fine)` (native cursor, no dot).
+  magnetic letters only run on `(pointer: fine)`. No custom cursor or cursor trail (removed on request).
 - **Mobile (< 768px)**: `app/components/mobile-menu.tsx` replaces the header nav with a
   full-screen menu; mobile overrides live in the last block of `globals.css`.
 - **Contact form**: `app/components/contact-form.tsx` posts directly to Formspree
