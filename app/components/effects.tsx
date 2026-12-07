@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 /*
  * Every motion effect on the page runs from this one requestAnimationFrame
@@ -19,9 +19,14 @@ import { useEffect, useRef } from "react";
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export default function Effects() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+// Magnetic name letters. Softer than the handoff (R 260, push 100px,
+// tilt x0.22, ease 0.14) at the owner's request: letters moved too much.
+const MAG_RADIUS = 200;
+const MAG_PUSH = 36;
+const MAG_TILT = 0.15;
+const MAG_EASE = 0.1;
 
+export default function Effects() {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,8 +43,6 @@ export default function Effects() {
       words.forEach((w) => w.classList.add("lit"));
       return;
     }
-
-    if (desktopFx) root.classList.add("fx");
 
     // Start the CSS-driven intro (grid lines, + marks, [data-in] blocks).
     let introRaf = requestAnimationFrame(() => {
@@ -61,33 +64,17 @@ export default function Effects() {
       });
     measureMarquees();
 
-    const canvas = canvasRef.current;
-    const ctx = desktopFx ? canvas?.getContext("2d") : null;
-    let dpr = window.devicePixelRatio || 1;
-    const resize = () => {
-      dpr = window.devicePixelRatio || 1;
-      if (canvas) {
-        canvas.width = innerWidth * dpr;
-        canvas.height = innerHeight * dpr;
-      }
-      measureMarquees();
-    };
-    resize();
+    const resize = () => measureMarquees();
     addEventListener("resize", resize);
     // Webfonts change marquee widths once they load.
     document.fonts?.ready.then(measureMarquees);
 
     let mx = -9999;
     let my = -9999;
-    const trail: { x: number; y: number; a: number }[] = [];
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       mx = e.clientX;
       my = e.clientY;
-      if (desktopFx) {
-        trail.push({ x: mx, y: my, a: 1 });
-        if (trail.length > 70) trail.shift();
-      }
     };
     addEventListener("pointermove", onMove, { passive: true });
 
@@ -127,17 +114,16 @@ export default function Effects() {
             const dx = r.left + r.width / 2 - o.x - mx;
             const dy = r.top + r.height / 2 - o.y - iy - my;
             const d = Math.hypot(dx, dy) || 1;
-            const R = 260;
-            if (d < R) {
-              const f = (1 - d / R) ** 2 * 100;
+            if (d < MAG_RADIUS) {
+              const f = (1 - d / MAG_RADIUS) ** 2 * MAG_PUSH;
               tx = (dx / d) * f;
               ty = (dy / d) * f;
-              tr = (dx / d) * f * 0.22;
+              tr = (dx / d) * f * MAG_TILT;
             }
           }
-          o.x += (tx - o.x) * 0.14;
-          o.y += (ty - o.y) * 0.14;
-          o.r += (tr - o.r) * 0.14;
+          o.x += (tx - o.x) * MAG_EASE;
+          o.y += (ty - o.y) * MAG_EASE;
+          o.r += (tr - o.r) * MAG_EASE;
           o.el.style.opacity = String(k);
           o.el.style.transform = `translate(${o.x}px,${o.y + iy}px) rotate(${o.r + (1 - k) * 8}deg)`;
         });
@@ -162,27 +148,6 @@ export default function Effects() {
         m.el.style.transform = `translateX(${-m.x}px) skewX(${skew}deg)`;
       });
 
-      // Dashed cursor trail
-      if (ctx) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, innerWidth, vh);
-        if (trail.length > 1) {
-          ctx.setLineDash([6, 8]);
-          ctx.lineWidth = 1.5;
-          for (let i = 1; i < trail.length; i++) {
-            const a = trail[i - 1];
-            const b = trail[i];
-            b.a *= 0.965;
-            ctx.strokeStyle = `rgba(255,255,255,${b.a})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-          while (trail.length && trail[0].a < 0.03) trail.shift();
-        }
-      }
-
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -192,13 +157,8 @@ export default function Effects() {
       cancelAnimationFrame(introRaf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);
-      root.classList.remove("fx");
     };
   }, []);
 
-  return (
-    <>
-      <canvas ref={canvasRef} className="fx-trail" aria-hidden="true" />
-    </>
-  );
+  return null;
 }
