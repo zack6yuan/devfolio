@@ -13,6 +13,9 @@ export const siteConfig = {
 
 export const mailto = `mailto:${siteConfig.email}`;
 
+// Contact form endpoint (Formspree). Public by design: it's the form's POST URL.
+export const formEndpoint = "https://formspree.io/f/xlgykndl";
+
 export type Project = {
   category: string;
   name: string;

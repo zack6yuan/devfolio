@@ -31,10 +31,10 @@ Hero → About → Work → Toolkit → Contact → Footer (all in `app/componen
   data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-reveal-sec`/`data-w`).
   The hero intro is CSS transitions gated by `html.intro` (added by an inline script in
   `layout.tsx`, removed by Effects). Everything is skipped under `prefers-reduced-motion`;
-  cursor, trail and magnetic letters only run on `(pointer: fine)`.
+  the dashed trail and magnetic letters only run on `(pointer: fine)` (native cursor, no dot).
 - **Mobile (< 768px)**: `app/components/mobile-menu.tsx` replaces the header nav with a
   full-screen menu; mobile overrides live in the last block of `globals.css`.
-- **Contact form**: `app/components/contact-form.tsx` posts to `app/api/contact/route.ts`,
-  which sends via Resend's REST API. Env: `RESEND_API_KEY` (required), `CONTACT_TO`, `CONTACT_FROM`.
+- **Contact form**: `app/components/contact-form.tsx` posts directly to Formspree
+  (`formEndpoint` in `lib/site.ts`), with client-side validation and a `_gotcha` honeypot.
 - Fonts: Inter + Mrs Saint Delafield via `next/font/google` in `app/layout.tsx`.
 - `public/signature/` holds email-signature assets referenced from outside the site; keep the paths stable.

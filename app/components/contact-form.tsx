@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { mailto } from "@/lib/site";
+import { formEndpoint, mailto } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "email", string>>;
@@ -42,13 +42,23 @@ export default function ContactForm() {
     setStatus("sending");
     setServerError("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, name, email }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message: (data.message ?? "").trim(),
+          _subject: `Hello from ${name}`,
+          _gotcha: data._gotcha ?? "",
+        }),
       });
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(body.error || "Something went wrong.");
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as {
+          errors?: { message?: string }[];
+        };
+        throw new Error(body.errors?.[0]?.message || "Your message couldn’t be sent.");
+      }
       setStatus("sent");
       form.reset();
     } catch (err) {
@@ -102,8 +112,8 @@ export default function ContactForm() {
       {/* Honeypot: hidden from people, tempting to bots. */}
       <div className="honeypot" aria-hidden="true">
         <label>
-          Company website
-          <input name="company" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input name="_gotcha" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

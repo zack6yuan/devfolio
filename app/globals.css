@@ -1062,34 +1062,11 @@ textarea::placeholder {
 }
 
 /* ── Pointer effects (desktop, motion allowed) ───────────────────────── */
-.fx-cursor,
 .fx-trail {
   display: none;
 }
 
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.fx body,
-  html.fx a,
-  html.fx button {
-    cursor: none;
-  }
-
-  html.fx .fx-cursor {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
-    border-radius: 50%;
-    background: #fff;
-    mix-blend-mode: difference;
-    pointer-events: none;
-    z-index: 50;
-    transform: translate(-100px, -100px);
-  }
-
   html.fx .fx-trail {
     display: block;
     position: fixed;
@@ -1100,7 +1077,6 @@ textarea::placeholder {
     z-index: 40;
     mix-blend-mode: difference;
   }
-
 }
 
 /* ── Mobile layout ───────────────────────────────────────────────────── */
