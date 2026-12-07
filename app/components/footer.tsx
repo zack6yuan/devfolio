@@ -10,7 +10,7 @@ const navigate = [
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" data-theme="dark">
       <div className="footer-top">
         <div className="footer-brand">
           <a href="#top" className="signature fade-link" aria-label="Zack Yuan, back to top">

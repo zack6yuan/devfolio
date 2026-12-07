@@ -42,7 +42,7 @@ function Letters({ word }: { word: string }) {
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
+    <section id="top" className="hero" data-theme="dark">
       <div className="hero-grid" aria-hidden="true">
         {lines.map((l, i) => (
           <div

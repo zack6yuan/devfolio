@@ -32,6 +32,7 @@ Hero → About → Work → Toolkit → Contact → Footer (all in `app/componen
   The hero intro is CSS transitions gated by `html.intro` (added by an inline script in
   `layout.tsx`, removed by Effects). Everything is skipped under `prefers-reduced-motion`;
   magnetic letters only run on `(pointer: fine)`. No custom cursor or cursor trail (removed on request).
+- **Glass nav**: `app/components/glass-nav.tsx` floats at the top once `.hero-header` scrolls out of view; it turns dark over `[data-theme="dark"]` sections and mirrors `data-nav-shown`/`data-nav-theme` onto `<html>` for the mobile Menu toggle.
 - **Mobile (< 768px)**: `app/components/mobile-menu.tsx` replaces the header nav with a
   full-screen menu; mobile overrides live in the last block of `globals.css`.
 - **Contact form**: `app/components/contact-form.tsx` posts directly to Formspree
