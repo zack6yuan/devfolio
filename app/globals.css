@@ -549,8 +549,17 @@ textarea::placeholder {
     opacity: 0;
     translate: 0 24px;
   }
+  /* Keep the colour/position transitions from the menu block; this rule
+     comes later and would otherwise replace them. */
   .menu-toggle {
-    transition: opacity 0.9s ease 200ms;
+    transition:
+      opacity 0.9s ease 200ms,
+      color 0.3s ease,
+      right 0.3s ease;
+  }
+  /* On close, hold the toggle white until the ink panel has faded (0.3s). */
+  html:not(.menu-open) .menu-toggle {
+    transition-delay: 200ms, 0.3s, 0s;
   }
   html.intro .menu-toggle {
     opacity: 0;
@@ -1052,10 +1061,9 @@ textarea::placeholder {
 }
 
 /* ── Glass nav ───────────────────────────────────────────────────────── */
-/* These sections have no top padding; keep anchors clear of the bar. */
-#work,
-#toolkit {
-  scroll-margin-top: 96px;
+/* Keep every anchor target clear of the floating bar (bar bottom is 74px). */
+html {
+  scroll-padding-top: 96px;
 }
 
 .glass-nav {
