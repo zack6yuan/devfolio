@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { projects } from "@/lib/site";
 
 /*
  * Every motion effect on the page runs from this one requestAnimationFrame
@@ -13,7 +11,6 @@ import { projects } from "@/lib/site";
  *   [data-par]          pointer/scroll parallax (factor)
  *   [data-reveal-sec]   section whose [data-w] words light up on scroll
  *   [data-mq]           marquee line, scrolls with velocity skew
- *   [data-pv]           row that shows preview card N on hover
  *
  * All per-frame state lives in local variables, never React state.
  * Constants follow docs/design-handoff/README.md ("Interactions").
@@ -25,8 +22,6 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 export default function Effects() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const previewInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -106,32 +101,9 @@ export default function Effects() {
     };
     addEventListener("pointermove", onMove, { passive: true });
 
-    // Preview card
-    let pvActive = -1;
-    let px = 0;
-    let py = 0;
-    let pvTilt = 0;
-    const pvImgs = previewInnerRef.current
-      ? Array.from(previewInnerRef.current.querySelectorAll<HTMLElement>("[data-pv-img]"))
-      : [];
-    const rows = q("[data-pv]");
-    const enter = (e: Event) => {
-      pvActive = Number((e.currentTarget as HTMLElement).dataset.pv);
-    };
-    const leave = () => {
-      pvActive = -1;
-    };
-    if (desktopFx) {
-      rows.forEach((r) => {
-        r.addEventListener("pointerenter", enter);
-        r.addEventListener("pointerleave", leave);
-      });
-    }
-
     let sy = scrollY;
     let vel = 0;
     let lit = -1;
-    let lastPv = -2;
     const t0 = performance.now();
     let raf = 0;
 
@@ -207,30 +179,6 @@ export default function Effects() {
         m.el.style.transform = `translateX(${-m.x}px) skewX(${skew}deg)`;
       });
 
-      // Preview card
-      const pv = previewRef.current;
-      const pvIn = previewInnerRef.current;
-      if (desktopFx && pv && pvIn) {
-        const pw = pvIn.offsetWidth;
-        const ph = pvIn.offsetHeight;
-        const dx = mx - pw / 2 - px;
-        px += dx * 0.12;
-        py += (my - ph / 2 - py) * 0.12;
-        pvTilt += (dx * 0.04 - pvTilt) * 0.2;
-        pv.style.transform = `translate(${px}px,${py}px)`;
-        const on = pvActive >= 0;
-        pvIn.style.opacity = on ? "1" : "0";
-        pvIn.style.transform = on
-          ? `scale(1) rotate(${clamp(pvTilt, -8, 8)}deg)`
-          : "scale(.7) rotate(-4deg)";
-        if (pvActive !== lastPv) {
-          pvImgs.forEach((im, i) => {
-            im.style.opacity = i === pvActive ? "1" : "0";
-          });
-          lastPv = pvActive;
-        }
-      }
-
       // Dashed cursor trail
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -261,10 +209,6 @@ export default function Effects() {
       cancelAnimationFrame(introRaf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);
-      rows.forEach((r) => {
-        r.removeEventListener("pointerenter", enter);
-        r.removeEventListener("pointerleave", leave);
-      });
       root.classList.remove("fx");
     };
   }, []);
@@ -273,15 +217,6 @@ export default function Effects() {
     <>
       <canvas ref={canvasRef} className="fx-trail" aria-hidden="true" />
       <div ref={cursorRef} className="fx-cursor" aria-hidden="true" />
-      <div ref={previewRef} className="fx-preview" aria-hidden="true">
-        <div ref={previewInnerRef} className="fx-preview-inner">
-          {projects.map((p) => (
-            <div key={p.url} className="fx-preview-img" data-pv-img="">
-              <Image src={p.image} alt="" fill sizes="380px" />
-            </div>
-          ))}
-        </div>
-      </div>
     </>
   );
 }

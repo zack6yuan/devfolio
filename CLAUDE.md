@@ -28,10 +28,12 @@ Hero → About → Work → Toolkit → Contact → Footer (all in `app/componen
   section styles are plain classes in `app/globals.css`. Palette is strictly ink/paper, no accent color.
 - **Motion**: `app/components/effects.tsx` is the one client component that runs every effect
   in a single `requestAnimationFrame` loop. Sections are server components that opt in with
-  data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-pv`, `data-reveal-sec`/`data-w`).
+  data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-reveal-sec`/`data-w`).
   The hero intro is CSS transitions gated by `html.intro` (added by an inline script in
   `layout.tsx`, removed by Effects). Everything is skipped under `prefers-reduced-motion`;
-  cursor, trail, magnetic letters and preview card only run on `(pointer: fine)`.
+  cursor, trail and magnetic letters only run on `(pointer: fine)`.
+- **Mobile (< 768px)**: `app/components/mobile-menu.tsx` replaces the header nav with a
+  full-screen menu; mobile overrides live in the last block of `globals.css`.
 - **Contact form**: `app/components/contact-form.tsx` posts to `app/api/contact/route.ts`,
   which sends via Resend's REST API. Env: `RESEND_API_KEY` (required), `CONTACT_TO`, `CONTACT_FROM`.
 - Fonts: Inter + Mrs Saint Delafield via `next/font/google` in `app/layout.tsx`.

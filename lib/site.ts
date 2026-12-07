@@ -19,7 +19,6 @@ export type Project = {
   blurb: string;
   url: string;
   host: string;
-  image: string;
 };
 
 // The marquee shows the category on purpose: the client wanted business
@@ -31,7 +30,6 @@ export const projects: Project[] = [
     blurb: "Launch site for a new indoor golf spot in Broken Arrow",
     url: "https://jkmulligan.com",
     host: "jkmulligan.com",
-    image: "/images/jkmulligan.webp",
   },
   {
     category: "Auto Repair",
@@ -39,7 +37,6 @@ export const projects: Project[] = [
     blurb: "A local Tulsa automotive repair shop",
     url: "https://interpartsoftulsa.com",
     host: "interpartsoftulsa.com",
-    image: "/images/interpartsoftulsa.webp",
   },
 ];
 

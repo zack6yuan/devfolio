@@ -187,12 +187,6 @@ textarea::placeholder {
   text-underline-offset: 4px;
 }
 
-.hero-nav sup {
-  font-size: 10px;
-  opacity: 0.7;
-  vertical-align: baseline;
-}
-
 .btn-light {
   display: inline-flex;
   gap: 10px;
@@ -341,43 +335,193 @@ textarea::placeholder {
   color: var(--ink);
 }
 
+/* ── Mobile menu ─────────────────────────────────────────────────────── */
+.menu-toggle,
+.menu-panel {
+  display: none;
+}
+
 @media (max-width: 767px) {
-  .hero {
-    min-height: max(100svh, 640px);
+  .desk-only {
+    display: none !important;
   }
-  .hero-header {
-    padding: 18px 6%;
-    row-gap: 4px;
-  }
-  .hero-header .signature {
-    font-size: 38px;
-  }
-  .hero-nav {
-    order: 3;
-    width: 100%;
-    gap: 24px;
-  }
-  .hero-portrait {
-    left: 0;
-    width: 100%;
-    height: 68%;
-    margin-left: 0;
-  }
-  .hero-id {
-    left: 6%;
+
+  .menu-toggle {
+    position: fixed;
+    top: 22px;
     right: 6%;
-    bottom: 5%;
-    padding-left: 0;
-  }
-  .hero-cta {
-    display: none;
-  }
-  .hero-title {
+    z-index: 70;
+    display: flex;
+    align-items: center;
     gap: 10px;
-    padding-left: 0;
+    padding: 10px 0 10px 12px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      padding 0.3s,
+      right 0.3s;
   }
-  .hero-title .rule {
-    display: none;
+
+  /* Once the hero header is out of view, give the toggle a solid backing so
+     it stays legible over text. */
+  .menu-toggle[data-floating] {
+    top: 14px;
+    right: 4%;
+    padding: 10px 14px;
+    background: var(--ink);
+  }
+
+  .menu-icon {
+    position: relative;
+    width: 22px;
+    height: 10px;
+  }
+
+  .menu-icon i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      transform 0.35s var(--ease-out),
+      top 0.35s var(--ease-out);
+  }
+
+  .menu-icon i:first-child {
+    top: 0;
+  }
+
+  .menu-icon i:last-child {
+    top: 8.5px;
+  }
+
+  .menu-icon[data-open] i {
+    top: 4.25px;
+  }
+
+  .menu-icon[data-open] i:first-child {
+    transform: rotate(45deg);
+  }
+
+  .menu-icon[data-open] i:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .menu-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 18px 6% max(28px, env(safe-area-inset-bottom));
+    background: var(--ink);
+    color: #fff;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .menu-panel[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .menu-sig {
+    align-self: start;
+    font-size: 38px;
+    padding-top: 6px;
+  }
+
+  .menu-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid #3a3833;
+    font-size: clamp(40px, 13vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.065em;
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 0.4s ease,
+      translate 0.5s var(--ease-out);
+  }
+
+  .menu-links a:last-child {
+    border-bottom: 1px solid #3a3833;
+  }
+
+  .menu-panel[data-open] .menu-links a {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .menu-num {
+    width: 28px;
+    flex: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #8c877f;
+  }
+
+
+  .menu-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .menu-foot .btn-light {
+    padding: 14px 20px;
+  }
+
+  .menu-social {
+    display: flex;
+    gap: 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #eeeae0;
+  }
+
+  .menu-email {
+    font-size: 13px;
+    color: #8c877f;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-links a,
+  .menu-icon i {
+    transition: none !important;
   }
 }
 
@@ -414,6 +558,12 @@ textarea::placeholder {
   html.intro [data-in] {
     opacity: 0;
     translate: 0 24px;
+  }
+  .menu-toggle {
+    transition: opacity 0.9s ease 200ms;
+  }
+  html.intro .menu-toggle {
+    opacity: 0;
   }
 }
 
@@ -494,12 +644,23 @@ textarea::placeholder {
 @media (max-width: 479px) {
   .xp-row {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "kind when"
+      "name name"
+      "sub sub";
+    row-gap: 6px;
   }
   .xp-kind {
-    grid-column: 1 / -1;
+    grid-area: kind;
+  }
+  .xp-when {
+    grid-area: when;
+  }
+  .xp-name {
+    grid-area: name;
   }
   .xp-sub {
-    grid-column: 1 / -1;
+    grid-area: sub;
   }
 }
 
@@ -902,8 +1063,7 @@ textarea::placeholder {
 
 /* ── Pointer effects (desktop, motion allowed) ───────────────────────── */
 .fx-cursor,
-.fx-trail,
-.fx-preview {
+.fx-trail {
   display: none;
 }
 
@@ -941,38 +1101,129 @@ textarea::placeholder {
     mix-blend-mode: difference;
   }
 
-  html.fx .fx-preview {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 30;
-    pointer-events: none;
-    will-change: transform;
+}
+
+/* ── Mobile layout ───────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 6%;
   }
-}
 
-.fx-preview-inner {
-  position: relative;
-  width: min(380px, 40vw);
-  aspect-ratio: 3 / 2;
-  opacity: 0;
-  transform: scale(0.7) rotate(-4deg);
-  transition:
-    opacity 0.25s,
-    transform 0.45s var(--ease-out);
-}
+  .hero {
+    min-height: max(100svh, 640px);
+  }
+  .hero-header {
+    padding: 18px var(--gutter);
+  }
+  .hero-header .signature {
+    font-size: 38px;
+  }
+  /* Inner grid lines crowd a narrow screen. */
+  .gl-inner,
+  .gm-inner {
+    display: none;
+  }
+  .hero-portrait {
+    left: 50%;
+    width: min(132vw, 620px);
+    height: 74%;
+    margin-left: max(-66vw, -310px);
+  }
+  .hero-id {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 5%;
+    padding-left: 0;
+  }
+  .hero-cta {
+    display: none;
+  }
+  .hero-title {
+    gap: 8px;
+    padding-left: 0;
+    font-size: 16px;
+  }
+  .hero-title .rule {
+    display: none;
+  }
+  .hero-name {
+    font-size: min(21vw, 110px);
+  }
 
-.fx-preview-img {
-  position: absolute;
-  inset: 0;
-  background: #2a2826;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
+  .about {
+    row-gap: 40px;
+  }
 
-.fx-preview-img img {
-  object-fit: cover;
-  object-position: top;
+  .work-head {
+    margin-bottom: 32px;
+  }
+  /* These sections have no top padding; keep anchors clear of the toggle. */
+  #work,
+  #toolkit {
+    scroll-margin-top: 72px;
+  }
+  .marquee {
+    font-size: clamp(56px, 17vw, 96px);
+  }
+  .project-meta {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .project-meta span:last-child {
+    color: #8c877f;
+  }
+  .project:hover .project-meta span:last-child {
+    color: inherit;
+  }
+
+  .toolkit {
+    row-gap: 32px;
+  }
+
+  /* Lead with the heading on phones, then the form. */
+  .contact-grid {
+    gap: 56px;
+  }
+  .contact-copy {
+    order: -1;
+    gap: 20px;
+  }
+  .lets-talk {
+    font-size: clamp(56px, 18vw, 96px);
+  }
+  .contact-form {
+    gap: 28px;
+  }
+  .btn-send {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+    padding: 48px 0 40px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-brand .signature {
+    font-size: 54px;
+  }
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .footer-col:last-child h3 {
+    width: 100%;
+  }
+  .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 14px;
+  }
 }

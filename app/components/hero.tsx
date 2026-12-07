@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { mailto, projects, siteConfig } from "@/lib/site";
+import { mailto, siteConfig } from "@/lib/site";
+import MobileMenu from "./mobile-menu";
 
 type Line = { dir: "v" | "h"; at: string; inner?: boolean };
 
@@ -14,13 +15,13 @@ const lines: Line[] = [
   { dir: "v", at: "63.33%", inner: true },
 ];
 
-const marks: [string, string][] = [
+const marks: [string, string, boolean?][] = [
   ["10%", "30%"],
   ["90%", "30%"],
   ["10%", "64%"],
   ["90%", "64%"],
-  ["36.67%", "30%"],
-  ["63.33%", "30%"],
+  ["36.67%", "30%", true],
+  ["63.33%", "30%", true],
   ["10%", "96%"],
   ["90%", "96%"],
 ];
@@ -55,8 +56,8 @@ export default function Hero() {
             }
           />
         ))}
-        {marks.map(([left, top], i) => (
-          <span key={i} className="gm" style={{ left, top }}>
+        {marks.map(([left, top, inner], i) => (
+          <span key={i} className={inner ? "gm gm-inner" : "gm"} style={{ left, top }}>
             +
           </span>
         ))}
@@ -66,17 +67,16 @@ export default function Hero() {
         <a href="#top" className="signature" aria-label="Zack Yuan, back to top">
           Zack Yuan
         </a>
-        <nav className="hero-nav" aria-label="Primary">
+        <nav className="hero-nav desk-only" aria-label="Primary">
           <a href="#about">About</a>
-          <a href="#work">
-            Work<sup>({String(projects.length).padStart(2, "0")})</sup>
-          </a>
+          <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a href={mailto} className="btn-light">
+        <a href={mailto} className="btn-light desk-only">
           Get in touch
         </a>
       </header>
+      <MobileMenu />
 
       <div className="hero-portrait-wrap" data-in="" style={delay(500)}>
         <div className="hero-portrait" data-par="0.015">

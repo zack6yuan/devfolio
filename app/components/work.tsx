@@ -14,14 +14,13 @@ export default function Work() {
       </div>
 
       <div>
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <a
             key={p.url}
             href={p.url}
             target="_blank"
             rel="noopener"
             className="project"
-            data-pv={i}
             aria-label={`${p.name}: ${p.blurb} (${p.host}, opens in a new tab)`}
           >
             <div className="marquee" data-mq="" data-dir="-1" aria-hidden="true">
