@@ -1,3 +1,5 @@
+import { resumeUrl } from "@/lib/site";
+
 const headline = "I turn bold ideas into real, working products.";
 
 const experience = [
@@ -57,6 +59,10 @@ export default function About() {
             </div>
           ))}
         </div>
+
+        <a href={resumeUrl} download className="resume-link caps">
+          Download résumé ↓
+        </a>
       </div>
     </section>
   );

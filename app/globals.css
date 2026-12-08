@@ -663,6 +663,19 @@ textarea::placeholder {
   }
 }
 
+.resume-link {
+  align-self: flex-start;
+  margin-top: -24px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: opacity 0.25s;
+}
+
+.resume-link:hover {
+  opacity: 0.6;
+}
+
 /* ── Work ────────────────────────────────────────────────────────────── */
 .work {
   padding: 0 0 clamp(80px, 10vw, 140px);
@@ -679,24 +692,116 @@ textarea::placeholder {
 .project {
   display: block;
   border-top: 1px solid var(--ink);
-  padding: 20px 0;
   transition:
     background 0.3s,
     color 0.3s;
+  interpolate-size: allow-keywords;
 }
 
 .project:last-child {
   border-bottom: 1px solid var(--ink);
 }
 
+/* Hovered, keyboard-focused or open rows invert to ink. */
 .project:hover,
-.project:focus-visible {
+.project:has(> .project-summary:focus-visible),
+.project[open] {
   background: var(--ink);
   color: var(--paper);
 }
 
-.project:focus-visible {
+.project-summary {
+  display: block;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+  /* It's a toggle: quick double clicks shouldn't select the marquee text. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.project-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-summary:focus-visible {
   outline-offset: -4px;
+}
+
+.project-toggle {
+  white-space: nowrap;
+}
+
+.project-toggle-icon {
+  display: inline-block;
+  margin-left: 4px;
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.project[open] .project-toggle-icon {
+  rotate: 45deg;
+}
+
+/* Case study panel. Browsers with ::details-content animate the height;
+   others just open instantly. */
+.project::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.5s var(--ease-out),
+    content-visibility 0.5s allow-discrete;
+}
+
+.project[open]::details-content {
+  block-size: auto;
+}
+
+.case {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  margin: 0 var(--gutter);
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--color-rule-dark);
+}
+
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.case-block p {
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.case-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8c877f;
+}
+
+.case-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 17px;
+}
+
+.case-link {
+  margin-top: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project::details-content,
+  .project-toggle-icon {
+    transition: none;
+  }
 }
 
 .marquee {
@@ -730,6 +835,15 @@ textarea::placeholder {
 
 .toolkit .h2 {
   max-width: 10ch;
+}
+
+.tk-sub {
+  margin: 8px 0 0;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #6b665f;
+  text-wrap: pretty;
 }
 
 .tk-list {
@@ -1234,8 +1348,18 @@ html {
   .project-meta span:last-child {
     color: #8c877f;
   }
-  .project:hover .project-meta span:last-child {
+  .project:hover .project-meta span:last-child,
+  .project[open] .project-meta span:last-child {
     color: inherit;
+  }
+  .case {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+  .case-block p,
+  .case-stack {
+    font-size: 16px;
   }
 
   .toolkit {
@@ -1286,5 +1410,100 @@ html {
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 14px;
+  }
+}
+
+/* ── Characters (critter.tsx) ────────────────────────────────────────── */
+.critter {
+  display: block;
+  overflow: visible;
+}
+
+.critter-body {
+  fill: var(--ink);
+}
+
+.critter-eyes {
+  fill: var(--paper);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Staggered durations so they never blink in sync. */
+.critter-blob .critter-eyes {
+  animation: critter-blink 4.3s infinite 1.2s;
+}
+.critter-dot .critter-eyes {
+  animation: critter-blink 5.1s infinite 0.4s;
+}
+
+@keyframes critter-blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+
+/* Work: blob peeks over the top border of the first row. */
+.work-list {
+  position: relative;
+}
+
+.critter-peek {
+  position: absolute;
+  right: calc(var(--gutter) + 48px);
+  bottom: 100%;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.critter-peek .critter {
+  transition: translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Contact: a round character replaces the period of "Let's talk.",
+   sitting on the baseline and sized with the heading. Inverted for the
+   dark section. */
+.critter-period {
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin-left: 0.05em;
+  vertical-align: baseline;
+}
+
+.critter-period .critter-body {
+  fill: #fff;
+}
+
+.critter-period .critter-eyes {
+  fill: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .critter-peek .critter:not(.up) {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critter-eyes {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .critter-blob {
+    width: 48px;
+    height: 42px;
+  }
+  .critter-peek {
+    right: var(--gutter);
+    height: 27px;
   }
 }

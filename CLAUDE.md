@@ -28,7 +28,7 @@ Hero → About → Work → Toolkit → Contact → Footer (all in `app/componen
   section styles are plain classes in `app/globals.css`. Palette is strictly ink/paper, no accent color.
 - **Motion**: `app/components/effects.tsx` is the one client component that runs every effect
   in a single `requestAnimationFrame` loop. Sections are server components that opt in with
-  data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-reveal-sec`/`data-w`).
+  data attributes (`data-mag`, `data-sx`, `data-par`, `data-mq`, `data-reveal-sec`/`data-w`, `data-critter`).
   The hero intro is CSS transitions gated by `html.intro` (added by an inline script in
   `layout.tsx`, removed by Effects). Everything is skipped under `prefers-reduced-motion`;
   magnetic letters only run on `(pointer: fine)`. No custom cursor or cursor trail (removed on request).
