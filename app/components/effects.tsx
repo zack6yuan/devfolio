@@ -11,6 +11,7 @@ import { useEffect } from "react";
  *   [data-par]          pointer/scroll parallax (factor)
  *   [data-reveal-sec]   section whose [data-w] words light up on scroll
  *   [data-mq]           marquee line, scrolls with velocity skew
+ *   [data-critter]      character: gets .up in view; [data-gaze] eyes follow the pointer
  *
  * All per-frame state lives in local variables, never React state.
  * Constants follow docs/design-handoff/README.md ("Interactions").
@@ -25,6 +26,10 @@ const MAG_RADIUS = 200;
 const MAG_PUSH = 36;
 const MAG_TILT = 0.15;
 const MAG_EASE = 0.1;
+
+// Character eyes: max pupil travel (SVG units) and follow easing.
+const GAZE_MAX = 3;
+const GAZE_EASE = 0.15;
 
 export default function Effects() {
   useEffect(() => {
@@ -58,6 +63,9 @@ export default function Effects() {
       x: 0,
       unit: 1,
     }));
+    const critters = Array.from(document.querySelectorAll<SVGSVGElement>("[data-critter]")).map(
+      (el) => ({ el, gaze: el.querySelector<SVGGElement>("[data-gaze]"), x: 0, y: 0, up: false }),
+    );
     const measureMarquees = () =>
       marquees.forEach((m) => {
         m.unit = (m.el.firstElementChild as HTMLElement | null)?.offsetWidth || 1;
@@ -146,6 +154,30 @@ export default function Effects() {
         m.x += m.dir * (0.6 + Math.abs(vel) * 0.35);
         m.x = ((m.x % m.unit) + m.unit) % m.unit;
         m.el.style.transform = `translateX(${-m.x}px) skewX(${skew}deg)`;
+      });
+
+      // Characters: pop up once in view, eyes track the pointer.
+      critters.forEach((c) => {
+        const r = c.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        if (!c.up && r.top < vh * 0.9) {
+          c.up = true;
+          c.el.classList.add("up");
+        }
+        if (!desktopFx || !c.gaze) return;
+        let tx = 0;
+        let ty = 0;
+        if (mx > -999) {
+          const dx = mx - (r.left + r.width / 2);
+          const dy = my - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 120) * GAZE_MAX;
+          tx = (dx / d) * k;
+          ty = (dy / d) * k;
+        }
+        c.x += (tx - c.x) * GAZE_EASE;
+        c.y += (ty - c.y) * GAZE_EASE;
+        c.gaze.style.transform = `translate(${c.x}px,${c.y}px)`;
       });
 
       raf = requestAnimationFrame(frame);

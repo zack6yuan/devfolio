@@ -94,10 +94,17 @@ Two columns on paper.
   - Row 1: marquee "INDOOR GOLF ✦"; meta "JK Mulligan · Launch site for a new indoor golf spot in Broken Arrow" / "jkmulligan.com ↗"; link https://jkmulligan.com.
   - Row 2: marquee "AUTO REPAIR ✦"; meta "Interparts of Tulsa · A local Tulsa automotive repair shop" / "interpartsoftulsa.com ↗"; link https://interpartsoftulsa.com.
   - The marquee uses category names on purpose; the client wanted business names kept out of the giant text.
+  - **Case studies (added 2026-12)**: rows are native `<details>` that expand in place instead of linking out. The meta line's right side reads "Case study +" (the + rotates to × when open), and an open row stays inverted. The panel has three columns (one on mobile) under a 1px `#3A3833` rule: "Challenge", "What I built" and "Stack" (no parentheses), with the live-site link ("jkmulligan.com ↗") under Stack. Height animates via `::details-content` where supported, otherwise it opens instantly; no transition under reduced motion. Copy lives in `lib/site.ts` (`challenge`, `built`, `stack`).
+
+### Characters (added 2026-12)
+Two small original characters (`app/components/critter.tsx`, inline SVG, `aria-hidden`), ink bodies with paper dot eyes (4-unit radius):
+- **Blob** (64×56 dome): peeks over the top border of the first Work row, `right: calc(gutter + 48px)`, clipped to its top 36px. It pops up with a springy .7s translate when it scrolls into view.
+- **Dot** (round, 0.26em of the heading): replaces the period of "Let's talk" in Contact, sitting on the baseline with a 0.05em gap, inverted (white body, ink eyes) for the dark section. Rendered inline in the link so it scales with the heading. (Earlier tries, a pill in Toolkit and a square perched on the period, were removed at the owner's request.)
+- Eyes blink with CSS on staggered loops (4.3s / 5.1s). On `(pointer: fine)` they follow the pointer up to 3 units (ease .15) from the Effects loop. Under reduced motion they're static and the blob is already up. Mobile: the blob shrinks to 48px wide; the dot scales with the heading.
 
 ### 4. Toolkit (`#toolkit3`)
 Two columns on paper.
-- **Left**: label "(Toolkit)" and H2 "What I build with." (`max-width: 10ch`). **Not sticky**: making it sticky caused it to overlap the list in single-column layout.
+- **Left**: label "(Toolkit)", H2 "What I build with." (`max-width: 10ch`), then a subheading (17px, `#6B665F`, `max-width: 34ch`, 8px top margin): "Trained in traditional software development, I know how the code works from the ground up. At work and on my own projects, AI-accelerated workflows just help me ship it faster." **Not sticky**: making it sticky caused it to overlap the list in single-column layout.
 - **Right**: three rows, each with a 1px ink top border (plus a closing bottom border) and 28px vertical padding, laid out as a grid of `minmax(0,180px) | 1fr`:
   - Left cell: number (12px, `#8C877F`), category name, one-line note (13px, `#6B665F`).
   - Right cell: wrapping chips with an 8px gap. Each chip has padding `10px 16px`, a 1px ink border, square corners, `white-space: nowrap`, and inverts (ink bg, paper text) on hover.

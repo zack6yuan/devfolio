@@ -9,6 +9,10 @@ export default function Toolkit() {
         <h2 className="h2">
           What I build with<span className="period">.</span>
         </h2>
+        <p className="tk-sub">
+          Trained in traditional software development, I know how the code works from the ground
+          up. At work and on my own projects, AI-accelerated workflows just help me ship it faster.
+        </p>
       </div>
 
       <ol className="tk-list">

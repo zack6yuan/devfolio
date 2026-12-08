@@ -13,6 +13,9 @@ export const siteConfig = {
 
 export const mailto = `mailto:${siteConfig.email}`;
 
+// Résumé PDF in /public, linked from About.
+export const resumeUrl = "/assets/documents/ZackYuanResume.pdf";
+
 // Contact form endpoint (Formspree). Public by design: it's the form's POST URL.
 export const formEndpoint = "https://formspree.io/f/xlgykndl";
 
@@ -22,6 +25,10 @@ export type Project = {
   blurb: string;
   url: string;
   host: string;
+  // Short case study shown when the Work row is expanded.
+  challenge: string;
+  built: string;
+  stack: string[];
 };
 
 // The marquee shows the category on purpose: the client wanted business
@@ -33,6 +40,11 @@ export const projects: Project[] = [
     blurb: "Launch site for a new indoor golf spot in Broken Arrow",
     url: "https://jkmulligan.com",
     host: "jkmulligan.com",
+    challenge:
+      "A husband-and-wife team opening a brand-new indoor golf spot in Broken Arrow, starting with no website and only a small social media presence.",
+    built:
+      "A launch site built from the ground up that introduces the space and sends golfers straight to booking through their GolfO'Clock portal. A green palette gives it the feel of a course, even indoors.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
   },
   {
     category: "Auto Repair",
@@ -40,6 +52,23 @@ export const projects: Project[] = [
     blurb: "A local Tulsa automotive repair shop",
     url: "https://interpartsoftulsa.com",
     host: "interpartsoftulsa.com",
+    challenge:
+      "An established Tulsa auto repair shop held back by an outdated website and a thin presence online.",
+    built:
+      "A modern rebuild that puts what customers look for up front: the shop's services, hours and location. The palette borrows Tulsa's blue and gold, the colors of the University of Tulsa and the Golden Driller, to give it a warm, hometown feel.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    category: "Aerial Combat",
+    name: "Aeroduel",
+    blurb: "Capstone project: an aerial combat simulation for RC planes",
+    url: "https://aeroduel.com",
+    host: "aeroduel.com",
+    challenge:
+      "Aeroduel turns RC flying into aerial combat, so its mobile app had to keep up with fast-moving, real-time game data without overwhelming the pilot.",
+    built:
+      "As the mobile designer and developer, I designed an interaction model built for situational awareness and fast feedback, then built a React Native dashboard that turns real-time WebSocket data into a clean, actionable UI.",
+    stack: ["React Native", "WebSockets"],
   },
 ];
 
@@ -47,12 +76,22 @@ export const toolkit = [
   {
     name: "Front-end",
     note: "Interfaces & apps",
-    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "React Native"],
+  },
+  {
+    name: "Backend & Cloud",
+    note: "APIs, data & infrastructure",
+    tools: ["Node.js", "Express", "PostgreSQL", "Prisma", "AWS", "Docker"],
   },
   {
     name: "WordPress",
     note: "Custom CMS builds",
     tools: ["WordPress", "ACF", "Gravity Forms", "Kinsta"],
+  },
+  {
+    name: "AI Search",
+    note: "Getting cited in AI answers",
+    tools: ["AEO / GEO", "JSON-LD", "llms.txt"],
   },
   {
     name: "AI",
