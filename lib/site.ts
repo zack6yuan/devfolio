@@ -62,8 +62,8 @@ export const projects: Project[] = [
     category: "Aerial Combat",
     name: "Aeroduel",
     blurb: "Capstone project: an aerial combat simulation for RC planes",
-    url: "https://aeroduel.com",
-    host: "aeroduel.com",
+    url: "https://github.com/Aeroduel",
+    host: "github.com/Aeroduel",
     challenge:
       "Aeroduel turns RC flying into aerial combat, so its mobile app had to keep up with fast-moving, real-time game data without overwhelming the pilot.",
     built:
